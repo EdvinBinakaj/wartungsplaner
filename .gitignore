@@ -8,3 +8,6 @@
 
 # Lokale Kundendaten
 /data/
+
+# Lokale Test-Zugänge (nur Entwicklung)
+/.test-users.local.json

@@ -1,0 +1,3 @@
+# Nur für die Supabase CLI (Deploy der Edge Functions).
+[functions.automation]
+verify_jwt = false
