@@ -1,87 +1,39 @@
-# Welcome to React Router!
+# Wartungsplaner (pp-notification)
 
-A modern, production-ready template for building full-stack React applications using React Router.
+Pilotprojekt: Kunden mit dem Datum der letzten Wartung eintragen. Die App
+berechnet den nächsten Termin und erinnert **14 Tage vorher**, damit der Kunde
+rechtzeitig kontaktiert werden kann.
 
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/remix-run/react-router-templates/tree/main/default)
+## Funktionen
 
-## Features
+- **Kunden anlegen** mit Kontaktdaten, letzter Wartung und Intervall (z.B. jährlich).
+- **Übersicht „Jetzt kontaktieren“**: alle Kunden, deren Wartung in ≤ 14 Tagen fällig
+  oder überfällig ist.
+- **Kontakt mit einem Klick**: WhatsApp oder E-Mail mit fertigem Nachrichtentext, oder anrufen.
+- **„Als informiert markieren“**: Kunde rutscht in „Bereits informiert“.
+- **„Wartung erledigt“**: trägt die Wartung ein, der nächste Termin wird automatisch neu berechnet.
+- **Kalender-Feed** (`/kalender.ics`): alle Termine mit Erinnerung 14 Tage vorher – im
+  Handy-Kalender abonnieren, dann kommt die Erinnerung automatisch aufs Handy.
+- **Browser-Benachrichtigung** einmal täglich, wenn Termine anstehen (falls erlaubt).
 
-- 🚀 Server-side rendering
-- ⚡️ Hot Module Replacement (HMR)
-- 📦 Asset bundling and optimization
-- 🔄 Data loading and mutations
-- 🔒 TypeScript by default
-- 🎉 TailwindCSS for styling
-- 📖 [React Router docs](https://reactrouter.com/)
-
-## Getting Started
-
-### Installation
-
-Install the dependencies:
+## Starten
 
 ```bash
 npm install
-```
-
-### Development
-
-Start the development server with HMR:
-
-```bash
 npm run dev
 ```
 
-Your application will be available at `http://localhost:5173`.
+Dann <http://localhost:5173> öffnen.
 
-## Building for Production
+## Daten
 
-Create a production build:
-
-```bash
-npm run build
-```
-
-## Deployment
-
-### Docker Deployment
-
-To build and run using Docker:
+Die Daten liegen in `data/db.json` (nicht im Git). Anderer Speicherort über die
+Umgebungsvariable `DATA_FILE`, z.B. auf ein Docker-Volume:
 
 ```bash
-docker build -t my-app .
-
-# Run the container
-docker run -p 3000:3000 my-app
+docker build -t wartungsplaner .
+docker run -p 3000:3000 -v wartung-daten:/data -e DATA_FILE=/data/db.json wartungsplaner
 ```
 
-The containerized application can be deployed to any platform that supports Docker, including:
-
-- AWS ECS
-- Google Cloud Run
-- Azure Container Apps
-- Digital Ocean App Platform
-- Fly.io
-- Railway
-
-### DIY Deployment
-
-If you're familiar with deploying Node applications, the built-in app server is production-ready.
-
-Make sure to deploy the output of `npm run build`
-
-```
-├── package.json
-├── package-lock.json (or pnpm-lock.yaml, or bun.lockb)
-├── build/
-│   ├── client/    # Static assets
-│   └── server/    # Server-side code
-```
-
-## Styling
-
-This template comes with [Tailwind CSS](https://tailwindcss.com/) already configured for a simple default starting experience. You can use whatever CSS framework you prefer.
-
----
-
-Built with ❤️ using React Router.
+Das Kalender-Abo funktioniert erst, wenn die App online erreichbar ist (die
+`.ics`-Datei kann aber jederzeit heruntergeladen und importiert werden).
